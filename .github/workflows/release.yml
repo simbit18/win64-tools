@@ -33,6 +33,12 @@ jobs:
             git
             vim
             zip
+      - name: Install genromfs
+        run:  |
+           git clone --depth 1 https://github.com/patacongo/tools
+           cd tools/genromfs
+           make
+           make install
       - name: Checkout Source Files
         run: |
           echo 'Checkout Source Files'
