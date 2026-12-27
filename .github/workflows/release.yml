@@ -12,7 +12,7 @@ env:
    WIN_TOOLS_VERSION: v1.0.0
    DIR_TOOLS: win64-tools
 jobs:
-  win-tools:
+  win64-tools:
     runs-on: windows-latest
     strategy:
       fail-fast: true
