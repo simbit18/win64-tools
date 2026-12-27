@@ -40,7 +40,7 @@ jobs:
           cp /usr/bin/msys-2.0.dll ${{ env.DIR_TOOLS }}/msys-2.0.dll
           cp /usr/bin/msys-iconv-2.dll ${{ env.DIR_TOOLS }}/msys-iconv-2.dll
           cp /usr/bin/msys-intl-8.dll ${{ env.DIR_TOOLS }}/msys-intl-8.dll
-          cp /usr/bin/msys-pcre-1.dll ${{ env.DIR_TOOLS }}/msys-pcre-1.dll
+          cp /usr/bin/msys-pcre2-8-0.dll ${{ env.DIR_TOOLS }}/msys-pcre2-8-0.dll
           cp /usr/bin/msys-gmp-10.dll ${{ env.DIR_TOOLS }}/msys-gmp-10.dll
           cp /usr/bin/msys-charset-1.dll ${{ env.DIR_TOOLS }}/msys-charset-1.dll
           cp /usr/bin/flock.exe ${{ env.DIR_TOOLS }}/flock.exe
