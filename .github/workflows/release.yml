@@ -36,9 +36,10 @@ jobs:
       - name: Install genromfs
         run:  |
            git clone --depth 1 https://github.com/patacongo/tools
+           cd tools
+           tar zxf genromfs-0.5.2.tar.gz
+           cd genromfs-0.5.2
            ls
-           ls tools
-           cd tools/genromfs
            make
            make install
       - name: Checkout Source Files
