@@ -1,0 +1,63 @@
+name: release
+
+permissions:
+  ## Allow publishing of GitHub Release
+  contents: write
+on: 
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+env:
+   WIN_TOOLS_VERSION: v1.0.0
+   DIR_TOOLS: win64-tools
+jobs:
+  win-tools:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        msystem:
+          - MSYS
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          update: true
+          install: >-
+            genromfs
+            patch
+            vim
+            zip
+      - name: Checkout Source Files
+        run: |
+          echo 'Checkout Source Files'
+          mkdir ${{ env.DIR_TOOLS }}
+          cp /usr/bin/msys-2.0.dll ${{ env.DIR_TOOLS }}/msys-2.0.dll
+          cp /usr/bin/msys-iconv-2.dll ${{ env.DIR_TOOLS }}/msys-iconv-2.dll
+          cp /usr/bin/msys-intl-8.dll ${{ env.DIR_TOOLS }}/msys-intl-8.dll
+          cp /usr/bin/msys-pcre-1.dll ${{ env.DIR_TOOLS }}/msys-pcre-1.dll
+          cp /usr/bin/msys-gmp-10.dll ${{ env.DIR_TOOLS }}/msys-gmp-10.dll
+          cp /usr/bin/msys-charset-1.dll ${{ env.DIR_TOOLS }}/msys-charset-1.dll
+          cp /usr/bin/flock.exe ${{ env.DIR_TOOLS }}/flock.exe
+          cp /usr/bin/genromfs.exe ${{ env.DIR_TOOLS }}/genromfs.exe
+          cp /usr/bin/grep.exe ${{ env.DIR_TOOLS }}/grep.exe
+          cp /usr/bin/patch.exe ${{ env.DIR_TOOLS }}/patch.exe
+          cp /usr/bin/sed.exe ${{ env.DIR_TOOLS }}/sed.exe
+          cp /usr/bin/tar.exe ${{ env.DIR_TOOLS }}/tar.exe
+          cp /usr/bin/xxd.exe ${{ env.DIR_TOOLS }}/xxd.exe
+          zip -r ${{ env.DIR_TOOLS }}-${{ env.WIN_TOOLS_VERSION }}.zip ${{ env.DIR_TOOLS }}
+
+      - name: Publish the GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.DIR_TOOLS }}-${{ env.WIN_TOOLS_VERSION }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+          files: |
+            ${{ env.DIR_TOOLS }}-${{ env.WIN_TOOLS_VERSION }}.zip
