@@ -36,6 +36,8 @@ jobs:
       - name: Install genromfs
         run:  |
            git clone --depth 1 https://github.com/patacongo/tools
+           ls
+           ls tools
            cd tools/genromfs
            make
            make install
